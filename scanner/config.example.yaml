@@ -1,0 +1,70 @@
+# AegisASM Scanner configuration (copy to config.yaml and edit).
+# Precedence: CLI flags > AEGIS_* environment variables > this file > defaults.
+
+scan:
+  timeout: 10.0              # generic network timeout (seconds)
+  concurrency: 10            # global async concurrency
+  max_duration: 900.0        # hard scan deadline (seconds)
+  output_dir: output/reports
+  cache_dir: cache
+  log_level: INFO
+
+safety:
+  authorized: false          # or pass --authorized on the CLI
+  lab_mode: false            # required for private IPs / .test hostnames
+  allowed_cidrs: []          # only honored in lab_mode, e.g. 127.0.0.0/8, "::1/128"
+
+lab:
+  seed_hostnames: []         # e.g. [www.aegis-lab.test, api.aegis-lab.test]
+  host_overrides: {}         # e.g. {www.aegis-lab.test: 127.0.0.1}
+  host_overrides_file:       # optional JSON file: {"www.aegis-lab.test": ["127.0.0.1"]}
+
+subdomain:
+  sources: [crtsh, subfinder, amass]
+  passive_only: true
+  active_bruteforce: false   # requires explicit authorization + wordlist
+  wordlist:
+  tool_timeout: 120.0
+  max_results: 5000
+
+dns:
+  timeout: 5.0
+  lifetime: 10.0
+  nameservers: []            # e.g. [1.1.1.1, 8.8.8.8]
+
+http:
+  timeout: 10.0
+  max_redirects: 5
+  verify_tls: false          # probing is read-only; TLS trust is reported separately
+  ports: [80, 443]
+  extra_web_ports: [8000, 8080, 8443, 8888]
+  max_body_bytes: 262144
+
+ports:
+  selection: top-100         # top-100 | top-1000 | "22,80,443,8000-8100"
+  backend: auto              # auto | nmap | native
+  service_detection: true
+  host_timeout: 300
+  max_rate: 500
+  max_ports: 5000
+  max_ips_per_asset: 5
+  native_timeout: 2.0
+
+tech:
+  catalog: data/fingerprints.yaml
+  max_body_bytes: 262144
+
+ssl:
+  expiring_days: 30
+  check_legacy_protocols: false
+  timeout: 10.0
+
+cve:
+  include_inferred: true     # report product-only matches as "inferred"
+  keyword_fallback: false    # NVD keyword search for unmapped products
+  max_findings_per_asset: 100
+  nvd_cache_ttl_hours: 168
+  kev_cache_ttl_hours: 24
+  request_timeout: 30.0
+  max_pages: 3
+  rate_limit_buffer: 1.0

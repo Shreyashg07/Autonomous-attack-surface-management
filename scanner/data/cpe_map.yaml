@@ -1,0 +1,107 @@
+version: 1
+# Fallback product -> CPE mapping for technologies that do not carry a CPE
+# from the fingerprint catalog or an nmap service banner. Extend carefully:
+# a wrong CPE mapping creates false CVE associations.
+products:
+  - name: Apache HTTP Server
+    aliases: [apache, apache httpd, apache http server, httpd]
+    cpe: 'cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*'
+  - name: nginx
+    aliases: [nginx, nginx http server]
+    cpe: 'cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*'
+  - name: Microsoft IIS
+    aliases: [iis, microsoft iis, microsoft iis httpd, internet information services]
+    cpe: 'cpe:2.3:a:microsoft:internet_information_services:*:*:*:*:*:*:*:*'
+  - name: PHP
+    aliases: [php, php-fpm]
+    cpe: 'cpe:2.3:a:php:php:*:*:*:*:*:*:*:*'
+  - name: ASP.NET
+    aliases: [asp.net, aspnet]
+    cpe: 'cpe:2.3:a:microsoft:asp.net:*:*:*:*:*:*:*:*'
+  - name: Apache Tomcat
+    aliases: [tomcat, apache tomcat]
+    cpe: 'cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*'
+  - name: Jetty
+    aliases: [jetty, eclipse jetty]
+    cpe: 'cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*'
+  - name: WordPress
+    aliases: [wordpress, wordpress cms]
+    cpe: 'cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*'
+  - name: Drupal
+    aliases: [drupal, drupal cms]
+    cpe: 'cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*'
+  - name: Joomla
+    aliases: [joomla, joomla cms]
+    cpe: 'cpe:2.3:a:joomla:joomla:*:*:*:*:*:*:*:*'
+  - name: Laravel
+    aliases: [laravel, laravel framework]
+    cpe: 'cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:*'
+  - name: Django
+    aliases: [django, django framework]
+    cpe: 'cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*'
+  - name: React
+    aliases: [react, reactjs, react.js]
+    cpe: 'cpe:2.3:a:facebook:react:*:*:*:*:*:*:*:*'
+  - name: Angular
+    aliases: [angular, angularjs, angular.js]
+    cpe: 'cpe:2.3:a:google:angular:*:*:*:*:*:*:*:*'
+  - name: Vue.js
+    aliases: [vue, vue.js, vuejs, vuejs framework]
+    cpe: 'cpe:2.3:a:vuejs:vue.js:*:*:*:*:*:*:*:*'
+  - name: Express
+    aliases: [express, expressjs, node.js express]
+    cpe: 'cpe:2.3:a:expressjs:express:*:*:*:*:*:*:*:*'
+  - name: Node.js
+    aliases: [node.js, nodejs, node]
+    cpe: 'cpe:2.3:a:nodejs:node.js:*:*:*:*:*:*:*:*'
+  - name: jQuery
+    aliases: [jquery, jquery javascript library]
+    cpe: 'cpe:2.3:a:jquery:jquery:*:*:*:*:*:*:*:*'
+  - name: Bootstrap
+    aliases: [bootstrap, bootstrap css]
+    cpe: 'cpe:2.3:a:getbootstrap:bootstrap:*:*:*:*:*:*:*:*'
+  - name: Magento
+    aliases: [magento, adobe commerce]
+    cpe: 'cpe:2.3:a:magento:magento:*:*:*:*:*:*:*:*'
+  - name: Ghost
+    aliases: [ghost, ghost cms]
+    cpe: 'cpe:2.3:a:ghost:ghost:*:*:*:*:*:*:*:*'
+  - name: Jenkins
+    aliases: [jenkins]
+    cpe: 'cpe:2.3:a:jenkins:jenkins:*:*:*:*:*:*:*:*'
+  - name: Werkzeug
+    aliases: [werkzeug, flask]
+    cpe: 'cpe:2.3:a:palletsprojects:werkzeug:*:*:*:*:*:*:*:*'
+  - name: Next.js
+    aliases: [next.js, nextjs]
+    cpe: 'cpe:2.3:a:vercel:next.js:*:*:*:*:*:*:*:*'
+  - name: Spring Boot
+    aliases: [spring boot, springboot]
+    cpe: 'cpe:2.3:a:vmware:spring_boot:*:*:*:*:*:*:*:*'
+  - name: OpenSSH
+    aliases: [openssh, openbsd openssh]
+    cpe: 'cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*'
+  - name: MySQL
+    aliases: [mysql, oracle mysql]
+    cpe: 'cpe:2.3:a:oracle:mysql:*:*:*:*:*:*:*:*'
+  - name: PostgreSQL
+    aliases: [postgresql, postgres]
+    cpe: 'cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*'
+  - name: Redis
+    aliases: [redis]
+    cpe: 'cpe:2.3:a:redis:redis:*:*:*:*:*:*:*:*'
+  - name: MongoDB
+    aliases: [mongodb]
+    cpe: 'cpe:2.3:a:mongodb:mongodb:*:*:*:*:*:*:*:*'
+  - name: Microsoft SQL Server
+    aliases: [microsoft sql server, ms sql server, ms-sql-s]
+    cpe: 'cpe:2.3:a:microsoft:sql_server:*:*:*:*:*:*:*:*'
+  - name: vsftpd
+    aliases: [vsftpd]
+    cpe: 'cpe:2.3:a:beasts:vsftpd:*:*:*:*:*:*:*:*'
+  - name: ProFTPD
+    aliases: [proftpd]
+    cpe: 'cpe:2.3:a:proftpd:proftpd:*:*:*:*:*:*:*:*'
+  - name: Exim
+    aliases: [exim, exim smtp]
+    cpe: 'cpe:2.3:a:exim:exim:*:*:*:*:*:*:*:*'

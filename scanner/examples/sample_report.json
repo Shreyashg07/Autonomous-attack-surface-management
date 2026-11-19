@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0.0",
+  "scanner_name": "AegisASM Scanner Engine",
+  "scanner_version": "0.1.0",
+  "scan_id": "84fbe62f-b46d-4735-bc97-21673ca7d3bf",
+  "scan_timestamp": "2026-11-17T07:55:17Z",
+  "target_domain": "lab.test",
+  "scan_configuration": {
+    "scan": {
+      "timeout": 10.0,
+      "concurrency": 4,
+      "max_duration": 20.0,
+      "user_agent": "AegisASM-Scanner/0.1.0"
+    },
+    "safety": {
+      "authorized": true,
+      "lab_mode": true,
+      "allowed_cidrs": [
+        "127.0.0.0/8"
+      ]
+    },
+    "subdomain": {
+      "sources": [],
+      "passive_only": true,
+      "active_bruteforce": false
+    },
+    "dns": {
+      "timeout": 0.2,
+      "lifetime": 0.3,
+      "custom_nameservers": true
+    },
+    "http": {
+      "timeout": 10.0,
+      "verify_tls": false,
+      "max_redirects": 5
+    },
+    "ports": {
+      "selection": "top-100",
+      "backend": "auto",
+      "service_detection": true
+    },
+    "ssl": {
+      "expiring_days": 30,
+      "check_legacy_protocols": false
+    },
+    "cve": {
+      "include_inferred": true,
+      "keyword_fallback": false,
+      "nvd_api_key_used": false,
+      "nvd_cache_ttl_hours": 168.0,
+      "kev_cache_ttl_hours": 24.0
+    },
+    "requested_modules": [
+      "subdomain_enum",
+      "dns_resolver",
+      "http_probe",
+      "tech_fingerprint",
+      "ssl_analyzer"
+    ],
+    "executed_modules": [
+      "subdomain_enum",
+      "dns_resolver",
+      "http_probe",
+      "tech_fingerprint",
+      "ssl_analyzer"
+    ],
+    "scan_started_at": "2026-11-17T07:55:17Z",
+    "scan_finished_at": "2026-11-17T07:55:18Z",
+    "resolved_modules": [
+      "subdomain_enum",
+      "dns_resolver",
+      "http_probe",
+      "tech_fingerprint",
+      "ssl_analyzer"
+    ],
+    "tools_available": {
+      "nmap": true,
+      "subfinder": false,
+      "amass": false
+    },
+    "active_modules_selected": true
+  },
+  "summary": {
+    "hosts_discovered": 2,
+    "hosts_resolved": 2,
+    "hosts_unresolved": 0,
+    "hosts_live": 2,
+    "open_ports_total": 0,
+    "technologies_total": 2,
+    "vulnerabilities_total": 0,
+    "vulnerabilities_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0
+    },
+    "vulnerabilities_by_match_status": {
+      "confirmed": 0,
+      "potential": 0,
+      "inferred": 0
+    },
+    "kev_findings_total": 0,
+    "module_status": {
+      "subdomain_enum": "ok",
+      "dns_resolver": "ok",
+      "http_probe": "ok",
+      "tech_fingerprint": "ok",
+      "ssl_analyzer": "ok"
+    },
+    "cve_checked": false,
+    "cve_feed_available": null,
+    "duration_seconds": 0.918,
+    "aborted": false
+  },
+  "phase_results": [
+    {
+      "phase": "subdomain_enum",
+      "phase_order": 1,
+      "status": "ok",
+      "started_at": "2026-11-17T07:55:17Z",
+      "finished_at": "2026-11-17T07:55:17Z",
+      "duration_seconds": 0.0,
+      "counts": {
+        "seeded": 2,
+        "discovered": 2,
+        "sources_attempted": 0,
+        "sources_ok": 0,
+        "sources_failed": 0
+      },
+      "warnings": [],
+      "errors": [],
+      "findings": {
+        "ast_0897e51e0ee6f9b8": {
+          "hostname": "lab.test",
+          "sources": ["lab_config", "root_domain"],
+          "validated": true
+        },
+        "ast_ddc8c6b8a4cdfc55": {
+          "hostname": "www.lab.test",
+          "sources": ["lab_config"],
+          "validated": true
+        }
+      },
+      "metadata": {}
+    },
+    {
+      "phase": "dns_resolver",
+      "phase_order": 2,
+      "status": "ok",
+      "started_at": "2026-11-17T07:55:17Z",
+      "finished_at": "2026-11-17T07:55:18Z",
+      "duration_seconds": 0.655,
+      "counts": {
+        "resolved": 2,
+        "total_hosts": 2
+      },
+      "warnings": [],
+      "errors": [],
+      "findings": {
+        "ast_ddc8c6b8a4cdfc55": {
+          "hostname": "www.lab.test",
+          "status": "resolved",
+          "records": {
+            "A": ["127.0.0.1"],
+            "AAAA": [],
+            "CNAME": [],
+            "MX": [],
+            "NS": []
+          },
+          "ip_addresses": ["127.0.0.1"],
+          "error_code": null,
+          "errors": {},
+          "blocked_ip_addresses": []
+        },
+        "ast_0897e51e0ee6f9b8": {
+          "hostname": "lab.test",
+          "status": "resolved",
+          "records": {
+            "A": ["127.0.0.1"],
+            "AAAA": [],
+            "CNAME": [],
+            "MX": [],
+            "NS": []
+          },
+          "ip_addresses": ["127.0.0.1"],
+          "error_code": null,
+          "errors": {},
+          "blocked_ip_addresses": []
+        }
+      },
+      "metadata": {}
+    },
+    {
+      "phase": "http_probe",
+      "phase_order": 4,
+      "status": "ok",
+      "started_at": "2026-11-17T07:55:18Z",
+      "finished_at": "2026-11-17T07:55:18Z",
+      "duration_seconds": 0.2,
+      "counts": {
+        "endpoints_probed": 2,
+        "hosts_with_http": 2,
+        "live_endpoints": 2
+      },
+      "warnings": [],
+      "errors": [],
+      "findings": {
+        "ast_0897e51e0ee6f9b8": {
+          "hostname": "lab.test",
+          "observations": [
+            {
+              "scheme": "http",
+              "url": "http://lab.test:31270/",
+              "port": 31270,
+              "status_code": 200,
+              "final_url": "http://lab.test:31270/",
+              "page_title": "CLI Lab",
+              "server_header": "BaseHTTP/0.6 Python/3.14.3",
+              "content_type": "text/html; charset=utf-8",
+              "response_time_ms": 102,
+              "headers": {
+                "server": "BaseHTTP/0.6 Python/3.14.3",
+                "date": "Tue, 17 Nov 2026 07:55:18 GMT",
+                "content-type": "text/html; charset=utf-8",
+                "content-length": "120"
+              },
+              "redirect_chain": [],
+              "error": null,
+              "redirect_blocked": false
+            }
+          ]
+        },
+        "ast_ddc8c6b8a4cdfc55": {
+          "hostname": "www.lab.test",
+          "observations": [
+            {
+              "scheme": "http",
+              "url": "http://www.lab.test:31270/",
+              "port": 31270,
+              "status_code": 200,
+              "final_url": "http://www.lab.test:31270/",
+              "page_title": "CLI Lab",
+              "server_header": "BaseHTTP/0.6 Python/3.14.3",
+              "content_type": "text/html; charset=utf-8",
+              "response_time_ms": 15,
+              "headers": {
+                "server": "BaseHTTP/0.6 Python/3.14.3",
+                "date": "Tue, 17 Nov 2026 07:55:18 GMT",
+                "content-type": "text/html; charset=utf-8",
+                "content-length": "120"
+              },
+              "redirect_chain": [],
+              "error": null,
+              "redirect_blocked": false
+            }
+          ]
+        }
+      },
+      "metadata": {}
+    },
+    {
+      "phase": "tech_fingerprint",
+      "phase_order": 5,
+      "status": "ok",
+      "started_at": "2026-11-17T07:55:18Z",
+      "finished_at": "2026-11-17T07:55:18Z",
+      "duration_seconds": 0.063,
+      "counts": {
+        "catalog_technologies": 36,
+        "rules_loaded": 45,
+        "technologies_detected": 2,
+        "hosts_with_technologies": 2
+      },
+      "warnings": [],
+      "errors": [],
+      "findings": {
+        "ast_0897e51e0ee6f9b8": {
+          "hostname": "lab.test",
+          "technologies": [
+            {
+              "name": "WordPress",
+              "version": "6.4.3",
+              "detection_method": "body",
+              "evidence": "Body match: <meta name=\"generator\" content=\"WordPress 6.4.3\">",
+              "confidence": "high",
+              "cpe": "cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*"
+            }
+          ]
+        },
+        "ast_ddc8c6b8a4cdfc55": {
+          "hostname": "www.lab.test",
+          "technologies": [
+            {
+              "name": "WordPress",
+              "version": "6.4.3",
+              "detection_method": "body",
+              "evidence": "Body match: <meta name=\"generator\" content=\"WordPress 6.4.3\">",
+              "confidence": "high",
+              "cpe": "cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*"
+            }
+          ]
+        }
+      },
+      "metadata": {}
+    },
+    {
+      "phase": "ssl_analyzer",
+      "phase_order": 6,
+      "status": "ok",
+      "started_at": "2026-11-17T07:55:18Z",
+      "finished_at": "2026-11-17T07:55:18Z",
+      "duration_seconds": 0.0,
+      "counts": {
+        "endpoints_analyzed": 0
+      },
+      "warnings": [],
+      "errors": [],
+      "findings": {},
+      "metadata": {}
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "ast_0897e51e0ee6f9b8",
+      "hostname": "lab.test",
+      "discovery_sources": ["scope", "lab_config", "root_domain"],
+      "dns_records": {
+        "A": ["127.0.0.1"],
+        "AAAA": [],
+        "CNAME": [],
+        "MX": [],
+        "NS": []
+      },
+      "ip_addresses": ["127.0.0.1"],
+      "http_information": [
+        {
+          "scheme": "http",
+          "url": "http://lab.test:31270/",
+          "port": 31270,
+          "status_code": 200,
+          "final_url": "http://lab.test:31270/",
+          "page_title": "CLI Lab",
+          "server_header": "BaseHTTP/0.6 Python/3.14.3",
+          "content_type": "text/html; charset=utf-8",
+          "response_time_ms": 102,
+          "headers": {
+            "server": "BaseHTTP/0.6 Python/3.14.3",
+            "date": "Tue, 17 Nov 2026 07:55:18 GMT",
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "120"
+          },
+          "redirect_chain": [],
+          "error": null,
+          "redirect_blocked": false
+        }
+      ],
+      "open_ports": [],
+      "detected_services": [],
+      "technologies": [
+        {
+          "name": "WordPress",
+          "version": "6.4.3",
+          "detection_method": "body",
+          "evidence": "Body match: <meta name=\"generator\" content=\"WordPress 6.4.3\">",
+          "confidence": "high",
+          "cpe": "cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*"
+        }
+      ],
+      "ssl_information": [],
+      "vulnerabilities": []
+    },
+    {
+      "asset_id": "ast_ddc8c6b8a4cdfc55",
+      "hostname": "www.lab.test",
+      "discovery_sources": ["lab_config"],
+      "dns_records": {
+        "A": ["127.0.0.1"],
+        "AAAA": [],
+        "CNAME": [],
+        "MX": [],
+        "NS": []
+      },
+      "ip_addresses": ["127.0.0.1"],
+      "http_information": [
+        {
+          "scheme": "http",
+          "url": "http://www.lab.test:31270/",
+          "port": 31270,
+          "status_code": 200,
+          "final_url": "http://www.lab.test:31270/",
+          "page_title": "CLI Lab",
+          "server_header": "BaseHTTP/0.6 Python/3.14.3",
+          "content_type": "text/html; charset=utf-8",
+          "response_time_ms": 15,
+          "headers": {
+            "server": "BaseHTTP/0.6 Python/3.14.3",
+            "date": "Tue, 17 Nov 2026 07:55:18 GMT",
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "120"
+          },
+          "redirect_chain": [],
+          "error": null,
+          "redirect_blocked": false
+        }
+      ],
+      "open_ports": [],
+      "detected_services": [],
+      "technologies": [
+        {
+          "name": "WordPress",
+          "version": "6.4.3",
+          "detection_method": "body",
+          "evidence": "Body match: <meta name=\"generator\" content=\"WordPress 6.4.3\">",
+          "confidence": "high",
+          "cpe": "cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*"
+        }
+      ],
+      "ssl_information": [],
+      "vulnerabilities": []
+    }
+  ]
+}

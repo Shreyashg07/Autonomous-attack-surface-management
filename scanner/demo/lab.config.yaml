@@ -1,0 +1,44 @@
+scan:
+  timeout: 3.0
+  concurrency: 4
+  max_duration: 30.0
+  output_dir: output/reports
+  cache_dir: cache
+  log_level: WARNING
+
+safety:
+  authorized: true
+  lab_mode: true
+  allowed_cidrs: ["127.0.0.0/8", "::1/128"]
+
+lab:
+  seed_hostnames: [aegis-lab.test, www.aegis-lab.test]
+  host_overrides:
+    aegis-lab.test: ["127.0.0.1"]
+    www.aegis-lab.test: ["127.0.0.1"]
+
+subdomain:
+  sources: []
+
+dns:
+  timeout: 0.3
+  lifetime: 0.5
+  nameservers: ["127.0.0.1"]
+
+http:
+  timeout: 3.0
+  ports: [8765]
+  extra_web_ports: []
+
+ports:
+  backend: native
+  service_detection: false
+  native_timeout: 1.0
+
+ssl:
+  timeout: 3.0
+
+cve:
+  max_pages: 1
+  max_findings_per_asset: 10
+  request_timeout: 10.0

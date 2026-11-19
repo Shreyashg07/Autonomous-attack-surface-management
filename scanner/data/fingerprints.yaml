@@ -1,0 +1,332 @@
+version: 1
+# HTTP fingerprint catalog. Each rule is intentionally conservative: a version is
+# only reported when a rule captures it. Product-only detection is still useful,
+# but CVE correlation marks it as "inferred", never "confirmed".
+technologies:
+  - name: Apache HTTP Server
+    cpe: 'cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*'
+    aliases: [apache, apache httpd, apache http server, httpd]
+    rules:
+      - type: header
+        name: server
+        pattern: '\bApache(?:/(?P<version>\d+(?:\.\d+)*))?'
+        confidence: high
+      - type: body
+        pattern: 'Apache/(?P<version>\d+(?:\.\d+)*) Server at'
+        confidence: medium
+
+  - name: nginx
+    cpe: 'cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*'
+    aliases: [nginx, nginx http server]
+    rules:
+      - type: header
+        name: server
+        pattern: '\bnginx(?:/(?P<version>\d+(?:\.\d+)*))?'
+        confidence: high
+
+  - name: Microsoft IIS
+    cpe: 'cpe:2.3:a:microsoft:internet_information_services:*:*:*:*:*:*:*:*'
+    aliases: [iis, microsoft iis, microsoft iis httpd, internet information services]
+    rules:
+      - type: header
+        name: server
+        pattern: 'Microsoft-IIS/(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+
+  - name: PHP
+    cpe: 'cpe:2.3:a:php:php:*:*:*:*:*:*:*:*'
+    aliases: [php, php-fpm]
+    rules:
+      - type: header
+        name: x-powered-by
+        pattern: 'PHP/(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+      - type: cookie
+        pattern: 'PHPSESSID'
+        confidence: low
+
+  - name: ASP.NET
+    cpe: 'cpe:2.3:a:microsoft:asp.net:*:*:*:*:*:*:*:*'
+    aliases: [asp.net, aspnet]
+    rules:
+      - type: header
+        name: x-aspnet-version
+        pattern: '(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+      - type: header
+        name: x-powered-by
+        pattern: 'ASP\.NET'
+        confidence: medium
+      - type: cookie
+        pattern: 'ASP\.NET_SessionId'
+        confidence: low
+
+  - name: Apache Tomcat
+    cpe: 'cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*'
+    aliases: [tomcat, apache tomcat]
+    rules:
+      - type: body
+        pattern: 'Apache Tomcat(?:/(?P<version>\d+(?:\.\d+)*))?'
+        confidence: medium
+      - type: header
+        name: server
+        pattern: 'Apache-Coyote/(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+
+  - name: Jetty
+    cpe: 'cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*'
+    aliases: [jetty, eclipse jetty]
+    rules:
+      - type: header
+        name: server
+        pattern: 'Jetty(?:\((?P<version>\d+(?:\.\d+)*)\))?'
+        confidence: high
+
+  - name: WordPress
+    cpe: 'cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*'
+    aliases: [wordpress, wordpress cms]
+    rules:
+      - type: body
+        pattern: 'wp-content|wp-includes'
+        confidence: high
+      - type: body
+        pattern: '<meta[^>]+name=["'']generator["''][^>]+content=["'']WordPress\s*(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+      - type: header
+        name: link
+        pattern: 'api\.w\.org'
+        confidence: medium
+
+  - name: Drupal
+    cpe: 'cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*'
+    aliases: [drupal, drupal cms]
+    rules:
+      - type: body
+        pattern: 'Drupal\.settings|sites/default/files|drupal\.org'
+        confidence: medium
+      - type: header
+        name: x-generator
+        pattern: 'Drupal\s*(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+
+  - name: Joomla
+    cpe: 'cpe:2.3:a:joomla:joomla:*:*:*:*:*:*:*:*'
+    aliases: [joomla, joomla cms]
+    rules:
+      - type: body
+        pattern: 'Joomla!|/media/system/js/|com_content'
+        confidence: medium
+      - type: body
+        pattern: '<meta[^>]+content=["'']Joomla!\s*(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+
+  - name: Laravel
+    cpe: 'cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:*'
+    aliases: [laravel, laravel framework]
+    rules:
+      - type: cookie
+        pattern: 'laravel_session'
+        confidence: medium
+      - type: header
+        name: x-powered-by
+        pattern: 'Laravel'
+        confidence: low
+
+  - name: Django
+    cpe: 'cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*'
+    aliases: [django, django framework]
+    rules:
+      - type: body
+        pattern: 'csrfmiddlewaretoken'
+        confidence: medium
+      - type: cookie
+        pattern: 'csrftoken'
+        confidence: low
+
+  - name: React
+    cpe: 'cpe:2.3:a:facebook:react:*:*:*:*:*:*:*:*'
+    aliases: [react, reactjs, react.js]
+    rules:
+      - type: body
+        pattern: 'data-reactroot|__REACT_DEVTOOLS_GLOBAL_HOOK__|react(?:\.production)?(?:\.min)?\.js'
+        confidence: medium
+      - type: body
+        pattern: 'react@(?P<version>\d+\.\d+\.\d+)'
+        confidence: medium
+
+  - name: Angular
+    cpe: 'cpe:2.3:a:google:angular:*:*:*:*:*:*:*:*'
+    aliases: [angular, angularjs, angular.js]
+    rules:
+      - type: body
+        pattern: 'ng-version=["''](?P<version>\d+\.\d+\.\d+)'
+        confidence: high
+      - type: body
+        pattern: 'angular(?:\.min)?\.js'
+        confidence: low
+
+  - name: Vue.js
+    cpe: 'cpe:2.3:a:vuejs:vue.js:*:*:*:*:*:*:*:*'
+    aliases: [vue, vue.js, vuejs, vuejs framework]
+    rules:
+      - type: body
+        pattern: 'vue(?:\.min)?\.js|data-v-[0-9a-f]{6,}'
+        confidence: medium
+
+  - name: Express
+    cpe: 'cpe:2.3:a:expressjs:express:*:*:*:*:*:*:*:*'
+    aliases: [express, expressjs, node.js express]
+    rules:
+      - type: header
+        name: x-powered-by
+        pattern: 'Express'
+        confidence: medium
+
+  - name: Node.js
+    cpe: 'cpe:2.3:a:nodejs:node.js:*:*:*:*:*:*:*:*'
+    aliases: [node.js, nodejs, node]
+    rules:
+      - type: cookie
+        pattern: 'connect\.sid'
+        confidence: low
+      - type: header
+        name: server
+        pattern: '\bNode\.js(?:/(?P<version>\d+(?:\.\d+)*))?'
+        confidence: medium
+
+  - name: Cloudflare
+    cpe:
+    aliases: [cloudflare, cloudflare cdn]
+    rules:
+      - type: header
+        name: cf-ray
+        pattern: '.+'
+        confidence: high
+      - type: header
+        name: cf-cache-status
+        pattern: '.+'
+        confidence: high
+      - type: header
+        name: server
+        pattern: '^cloudflare$'
+        confidence: high
+
+  - name: jQuery
+    cpe: 'cpe:2.3:a:jquery:jquery:*:*:*:*:*:*:*:*'
+    aliases: [jquery, jquery javascript library]
+    rules:
+      - type: body
+        pattern: 'jquery[.-](?P<version>\d+(?:\.\d+)*)(?:\.min)?\.js'
+        confidence: high
+      - type: body
+        pattern: 'jQuery v(?P<version>\d+(?:\.\d+)*)'
+        confidence: medium
+
+  - name: Bootstrap
+    cpe: 'cpe:2.3:a:getbootstrap:bootstrap:*:*:*:*:*:*:*:*'
+    aliases: [bootstrap, bootstrap css]
+    rules:
+      - type: body
+        pattern: 'bootstrap(?:/(?P<version>\d+(?:\.\d+)*))?(?:\.min)?\.(?:css|js)'
+        confidence: medium
+
+  - name: Magento
+    cpe: 'cpe:2.3:a:magento:magento:*:*:*:*:*:*:*:*'
+    aliases: [magento, adobe commerce]
+    rules:
+      - type: body
+        pattern: 'skin/frontend|Mage\.Cookies'
+        confidence: medium
+
+  - name: Ghost
+    cpe: 'cpe:2.3:a:ghost:ghost:*:*:*:*:*:*:*:*'
+    aliases: [ghost, ghost cms]
+    rules:
+      - type: body
+        pattern: '<meta[^>]+content=["'']Ghost\s*(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+
+  - name: Jenkins
+    cpe: 'cpe:2.3:a:jenkins:jenkins:*:*:*:*:*:*:*:*'
+    aliases: [jenkins]
+    rules:
+      - type: header
+        name: x-jenkins
+        pattern: '(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+
+  - name: Werkzeug
+    cpe: 'cpe:2.3:a:palletsprojects:werkzeug:*:*:*:*:*:*:*:*'
+    aliases: [werkzeug, flask]
+    rules:
+      - type: header
+        name: server
+        pattern: 'Werkzeug/(?P<version>\d+(?:\.\d+)*)'
+        confidence: high
+
+  - name: Next.js
+    cpe: 'cpe:2.3:a:vercel:next.js:*:*:*:*:*:*:*:*'
+    aliases: [next.js, nextjs]
+    rules:
+      - type: header
+        name: x-powered-by
+        pattern: 'Next\.js'
+        confidence: high
+      - type: body
+        pattern: '__NEXT_DATA__'
+        confidence: medium
+
+  - name: Nuxt.js
+    cpe:
+    aliases: [nuxt, nuxt.js, nuxtjs]
+    rules:
+      - type: body
+        pattern: '__NUXT__'
+        confidence: medium
+
+  - name: Spring Boot
+    cpe: 'cpe:2.3:a:vmware:spring_boot:*:*:*:*:*:*:*:*'
+    aliases: [spring boot, springboot]
+    rules:
+      - type: body
+        pattern: 'Whitelabel Error Page|spring-boot'
+        confidence: low
+
+  # Service products observed by nmap (no HTTP rules). The CPE is used for
+  # CVE correlation when nmap detects a version.
+  - name: OpenSSH
+    cpe: 'cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*'
+    aliases: [openssh, openbsd openssh]
+    rules: []
+  - name: MySQL
+    cpe: 'cpe:2.3:a:oracle:mysql:*:*:*:*:*:*:*:*'
+    aliases: [mysql, oracle mysql]
+    rules: []
+  - name: PostgreSQL
+    cpe: 'cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*'
+    aliases: [postgresql, postgres]
+    rules: []
+  - name: Redis
+    cpe: 'cpe:2.3:a:redis:redis:*:*:*:*:*:*:*:*'
+    aliases: [redis]
+    rules: []
+  - name: MongoDB
+    cpe: 'cpe:2.3:a:mongodb:mongodb:*:*:*:*:*:*:*:*'
+    aliases: [mongodb]
+    rules: []
+  - name: Microsoft SQL Server
+    cpe: 'cpe:2.3:a:microsoft:sql_server:*:*:*:*:*:*:*:*'
+    aliases: [microsoft sql server, ms sql server, ms-sql-s]
+    rules: []
+  - name: vsftpd
+    cpe: 'cpe:2.3:a:beasts:vsftpd:*:*:*:*:*:*:*:*'
+    aliases: [vsftpd]
+    rules: []
+  - name: ProFTPD
+    cpe: 'cpe:2.3:a:proftpd:proftpd:*:*:*:*:*:*:*:*'
+    aliases: [proftpd]
+    rules: []
+  - name: Exim
+    cpe: 'cpe:2.3:a:exim:exim:*:*:*:*:*:*:*:*'
+    aliases: [exim, exim smtp]
+    rules: []
