@@ -1,0 +1,11 @@
+Alembic migrations for the AegisASM backend.
+
+The migration environment reads the database URL from app.core.config.settings
+(and therefore from DATABASE_URL or .env). Run commands from backend/:
+
+    python -m alembic upgrade head
+    python -m alembic revision --autogenerate -m "describe change"
+    python -m alembic downgrade -1
+    python -m alembic check
+
+SQLite uses batch rendering so future ALTER operations remain supported.

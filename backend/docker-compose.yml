@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aegis
+      POSTGRES_PASSWORD: aegis
+      POSTGRES_DB: aegisasm
+    ports:
+      - "5432:5432"
+    volumes:
+      - aegis_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis -d aegisasm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://aegis:aegis@db:5432/aegisasm
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "head"]
+
+  api:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://aegis:aegis@db:5432/aegisasm
+      OBJECT_STORAGE_DIR: /app/data/reports
+      WORKER_ENABLED: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - aegis_reports:/app/data/reports
+      - ../scanner:/opt/aegis-scanner:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    command: ["sh", "-c", "python -m app.cli init-db && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+
+  worker:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://aegis:aegis@db:5432/aegisasm
+      OBJECT_STORAGE_DIR: /app/data/reports
+      WORKER_ENABLED: "true"
+      SCANNER_ROOT: /opt/aegis-scanner
+      SCANNER_PYTHON: /usr/local/bin/python
+    volumes:
+      - aegis_reports:/app/data/reports
+      - ../scanner:/opt/aegis-scanner
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "app.worker"]
+
+volumes:
+  aegis_pgdata:
+  aegis_reports:

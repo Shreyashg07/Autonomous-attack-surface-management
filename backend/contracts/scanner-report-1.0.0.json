@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisasm.local/schemas/report.schema.json",
+  "title": "AegisASM Scanner Report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scanner_name",
+    "scanner_version",
+    "scan_id",
+    "scan_timestamp",
+    "target_domain",
+    "scan_configuration",
+    "summary",
+    "phase_results",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "scanner_name": {"type": "string"},
+    "scanner_version": {"type": "string"},
+    "scan_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "scan_timestamp": {"type": "string", "format": "date-time"},
+    "target_domain": {"type": "string"},
+    "scan_configuration": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "required": [
+        "hosts_discovered",
+        "hosts_resolved",
+        "hosts_unresolved",
+        "hosts_live",
+        "open_ports_total",
+        "technologies_total",
+        "vulnerabilities_total",
+        "vulnerabilities_by_severity",
+        "vulnerabilities_by_match_status",
+        "kev_findings_total",
+        "module_status",
+        "cve_checked",
+        "cve_feed_available",
+        "duration_seconds",
+        "aborted"
+      ],
+      "properties": {
+        "hosts_discovered": {"type": "integer", "minimum": 0},
+        "hosts_resolved": {"type": "integer", "minimum": 0},
+        "hosts_unresolved": {"type": "integer", "minimum": 0},
+        "hosts_live": {"type": "integer", "minimum": 0},
+        "open_ports_total": {"type": "integer", "minimum": 0},
+        "technologies_total": {"type": "integer", "minimum": 0},
+        "vulnerabilities_total": {"type": "integer", "minimum": 0},
+        "vulnerabilities_by_severity": {
+          "type": "object",
+          "required": ["critical", "high", "medium", "low", "unknown"],
+          "properties": {
+            "critical": {"type": "integer", "minimum": 0},
+            "high": {"type": "integer", "minimum": 0},
+            "medium": {"type": "integer", "minimum": 0},
+            "low": {"type": "integer", "minimum": 0},
+            "unknown": {"type": "integer", "minimum": 0}
+          }
+        },
+        "vulnerabilities_by_match_status": {
+          "type": "object",
+          "required": ["confirmed", "potential", "inferred"],
+          "properties": {
+            "confirmed": {"type": "integer", "minimum": 0},
+            "potential": {"type": "integer", "minimum": 0},
+            "inferred": {"type": "integer", "minimum": 0}
+          }
+        },
+        "kev_findings_total": {"type": "integer", "minimum": 0},
+        "module_status": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": ["ok", "partial", "failed", "skipped"]
+          }
+        },
+        "cve_checked": {"type": "boolean"},
+        "cve_feed_available": {"type": ["boolean", "null"]},
+        "duration_seconds": {"type": "number", "minimum": 0},
+        "aborted": {"type": "boolean"}
+      }
+    },
+    "phase_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "phase",
+          "phase_order",
+          "status",
+          "started_at",
+          "finished_at",
+          "duration_seconds",
+          "counts",
+          "warnings",
+          "errors",
+          "findings",
+          "metadata"
+        ],
+        "properties": {
+          "phase": {"type": "string"},
+          "phase_order": {"type": "integer"},
+          "status": {"enum": ["ok", "partial", "failed", "skipped"]},
+          "started_at": {"type": ["string", "null"], "format": "date-time"},
+          "finished_at": {"type": ["string", "null"], "format": "date-time"},
+          "duration_seconds": {"type": ["number", "null"], "minimum": 0},
+          "counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "warnings": {"type": "array", "items": {"type": "string"}},
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["message"],
+              "properties": {"message": {"type": "string"}},
+              "additionalProperties": {"type": "string"}
+            }
+          },
+          "findings": {"type": "object"},
+          "metadata": {"type": "object"}
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/asset"}
+    }
+  },
+  "$defs": {
+    "nullable_string": {"type": ["string", "null"]},
+    "asset": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "hostname",
+        "discovery_sources",
+        "dns_records",
+        "ip_addresses",
+        "http_information",
+        "open_ports",
+        "detected_services",
+        "technologies",
+        "ssl_information",
+        "vulnerabilities"
+      ],
+      "properties": {
+        "asset_id": {"type": "string", "pattern": "^ast_[0-9a-f]{16}$"},
+        "hostname": {"type": "string"},
+        "discovery_sources": {"type": "array", "items": {"type": "string"}},
+        "dns_records": {
+          "type": "object",
+          "required": ["A", "AAAA", "CNAME", "MX", "NS"],
+          "properties": {
+            "A": {"type": "array", "items": {"type": "string"}},
+            "AAAA": {"type": "array", "items": {"type": "string"}},
+            "CNAME": {"type": "array", "items": {"type": "string"}},
+            "MX": {"type": "array", "items": {"type": "string"}},
+            "NS": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "ip_addresses": {"type": "array", "items": {"type": "string"}},
+        "http_information": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "scheme",
+              "url",
+              "port",
+              "status_code",
+              "final_url",
+              "page_title",
+              "server_header",
+              "content_type",
+              "response_time_ms",
+              "headers",
+              "redirect_chain",
+              "error",
+              "redirect_blocked"
+            ],
+            "properties": {
+              "scheme": {"enum": ["http", "https"]},
+              "url": {"type": "string"},
+              "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+              "status_code": {"type": ["integer", "null"]},
+              "final_url": {"$ref": "#/$defs/nullable_string"},
+              "page_title": {"$ref": "#/$defs/nullable_string"},
+              "server_header": {"$ref": "#/$defs/nullable_string"},
+              "content_type": {"$ref": "#/$defs/nullable_string"},
+              "response_time_ms": {"type": ["integer", "null"]},
+              "headers": {"type": "object", "additionalProperties": {"type": "string"}},
+              "redirect_chain": {
+                "type": "array",
+                "items": {"type": "object"}
+              },
+              "error": {"$ref": "#/$defs/nullable_string"},
+              "redirect_blocked": {"type": "boolean"}
+            }
+          }
+        },
+        "open_ports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["port", "protocol", "state", "ip"],
+            "properties": {
+              "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+              "protocol": {"type": "string"},
+              "state": {"type": "string"},
+              "ip": {"$ref": "#/$defs/nullable_string"}
+            }
+          }
+        },
+        "detected_services": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["port", "service", "product", "version", "extra_info", "cpe", "ip"],
+            "properties": {
+              "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+              "service": {"type": "string"},
+              "product": {"$ref": "#/$defs/nullable_string"},
+              "version": {"$ref": "#/$defs/nullable_string"},
+              "extra_info": {"$ref": "#/$defs/nullable_string"},
+              "cpe": {"$ref": "#/$defs/nullable_string"},
+              "ip": {"$ref": "#/$defs/nullable_string"}
+            }
+          }
+        },
+        "technologies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version", "detection_method", "evidence", "confidence", "cpe"],
+            "properties": {
+              "name": {"type": "string"},
+              "version": {"$ref": "#/$defs/nullable_string"},
+              "detection_method": {"type": "string"},
+              "evidence": {"type": "string"},
+              "confidence": {"enum": ["high", "medium", "low"]},
+              "cpe": {"$ref": "#/$defs/nullable_string"}
+            }
+          }
+        },
+        "ssl_information": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "port",
+              "issuer",
+              "subject",
+              "valid_from",
+              "valid_to",
+              "days_remaining",
+              "subject_alt_names",
+              "is_valid",
+              "hostname_matches",
+              "tls_version",
+              "cipher",
+              "expired",
+              "not_yet_valid",
+              "expiring_soon",
+              "chain_valid",
+              "verification_error",
+              "legacy_protocols_supported",
+              "error"
+            ],
+            "properties": {
+              "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+              "issuer": {"$ref": "#/$defs/nullable_string"},
+              "subject": {"$ref": "#/$defs/nullable_string"},
+              "valid_from": {"$ref": "#/$defs/nullable_string"},
+              "valid_to": {"$ref": "#/$defs/nullable_string"},
+              "days_remaining": {"type": ["integer", "null"]},
+              "subject_alt_names": {"type": "array", "items": {"type": "string"}},
+              "is_valid": {"type": "boolean"},
+              "hostname_matches": {"type": "boolean"},
+              "tls_version": {"$ref": "#/$defs/nullable_string"},
+              "cipher": {"$ref": "#/$defs/nullable_string"},
+              "expired": {"type": "boolean"},
+              "not_yet_valid": {"type": "boolean"},
+              "expiring_soon": {"type": "boolean"},
+              "chain_valid": {"type": "boolean"},
+              "verification_error": {"$ref": "#/$defs/nullable_string"},
+              "legacy_protocols_supported": {"type": "array", "items": {"type": "string"}},
+              "error": {"$ref": "#/$defs/nullable_string"}
+            }
+          }
+        },
+        "vulnerabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "cve_id",
+              "description",
+              "cvss_score",
+              "severity",
+              "affected_product",
+              "detected_version",
+              "affected_version_range",
+              "kev_status",
+              "match_status",
+              "confidence",
+              "evidence",
+              "references",
+              "published",
+              "last_modified",
+              "kev_due_date"
+            ],
+            "properties": {
+              "cve_id": {"type": "string", "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"},
+              "description": {"type": "string"},
+              "cvss_score": {"type": ["number", "null"], "minimum": 0, "maximum": 10},
+              "severity": {"enum": ["critical", "high", "medium", "low", "unknown"]},
+              "affected_product": {"$ref": "#/$defs/nullable_string"},
+              "detected_version": {"$ref": "#/$defs/nullable_string"},
+              "affected_version_range": {"$ref": "#/$defs/nullable_string"},
+              "kev_status": {"type": "boolean"},
+              "match_status": {"enum": ["confirmed", "potential", "inferred"]},
+              "confidence": {"enum": ["high", "medium", "low"]},
+              "evidence": {"type": "string"},
+              "references": {"type": "array", "items": {"type": "string"}},
+              "published": {"$ref": "#/$defs/nullable_string"},
+              "last_modified": {"$ref": "#/$defs/nullable_string"},
+              "kev_due_date": {"$ref": "#/$defs/nullable_string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
